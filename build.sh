@@ -4,17 +4,17 @@ set -e
 
 export GO111MODULE="on"
 # static build
-export CGO_ENABLED=0
+export CGO_ENABLED=1
 
 DIST_PREFIX="pdf2img"
 TARGET_DIR="dist"
-PLATFORMS="linux/amd64 linux/arm64 windows/amd64"
+PLATFORMS="linux/amd64"
 
 MODULE_NAME="pdf2img"
 BUILD_VERSION=$(cat version)
 COMMIT_ID=$(git rev-parse HEAD)
 
-LDFLAGS="-extldflags=-static -w -s"
+LDFLAGS="-extldflags=-static"
 
 rm -rf $TARGET_DIR
 mkdir $TARGET_DIR
